@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUATT DEDEKK THACYAA MWAHH MWAHH >V<</title>
+
+<style>
+html, body {
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  font-family:sans-serif;
+}
+
+/* BACKGROUND */
+.bg {
+  background: linear-gradient(#ffe6f0, #fff);
+  width:100%;
+  height:100vh;
+  position:absolute;
+  padding:10px;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+
+/* CLOUD (DI BELAKANG) */
+.cloud {
+  position:absolute;
+  width:80px; height:50px;
+  background:white;
+  border-radius:50%;
+  z-index:0; /* 🔥 PALING BELAKANG */
+}
+.cloud::before, .cloud::after{
+  content:"";
+  position:absolute;
+  background:white;
+  border-radius:50%;
+}
+.cloud::before{ width:50px; height:50px; top:-20px; left:10px;}
+.cloud::after{ width:60px; height:60px; top:-25px; right:5px;}
+
+@keyframes cloudMove{
+  from{ transform:translateX(-150px);}
+  to{ transform:translateX(120vw);}
+}
+
+/* SLIDE */
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  transition:0.5s;
+}
+.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* FRAME FOTO */
+.frame{
+  background:white;
+  padding:8px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  position:relative;
+  z-index:2;
+}
+.frame img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+/* SLIDE1 */
+.photo-row{
+  display:flex;
+  gap:10px;
+  position:relative;
+  z-index:2;
+}
+.photo-row .frame{
+  width:30%;
+}
+
+.message{
+  margin-top:10px;
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  height:30vh;
+  overflow-y:auto;
+  position:relative;
+  z-index:2;
+}
+
+/* SLIDE2 */
+.photobooth{
+  display:flex;
+  justify-content:center;
+  margin-top:60px;
+  position:relative;
+  z-index:2;
+}
+.strip{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+  width:150px;
+  max-height:60vh;
+  overflow-y:auto;
+}
+
+.strip img{
+  width:100%;
+  margin-bottom:10px;
+}
+
+/* GIFT */
+.gift{
+  font-size:40px;
+  position:absolute;
+  cursor:pointer;
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  z-index:3;
+}
+.g1{ bottom:30px; left:20px;}
+.g2{ bottom:30px; right:20px;}
+
+/* SLIDE3 */
+.center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:60px;
+  position:relative;
+  z-index:2;
+}
+
+/* LETTER */
+.letter{
+  font-size:40px;
+  margin-top:20px;
+  cursor:pointer;
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* BUTTON */
+.btn{
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  z-index:9999;
+}
+
+/* CLICK ANIMATION */
+.btn:active, .gift:active, .letter:active{
+  transform:scale(0.9);
+}
+
+/* FALL */
+.fall{
+  position:absolute;
+  top:-50px;
+  animation: fall 6s linear;
+  z-index:1;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh);}
+}
+
+/* LETTER BOX */
+.letter-box{
+  width:90%;
+  height:70%;
+  background:#fff0f5;
+  margin:auto;
+  position:absolute;
+  top:0; bottom:0; left:0; right:0;
+  border-radius:10px;
+}
+.letter-content{
+  height:100%;
+  overflow-y:auto;
+  padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music"></audio>
+
+<!-- SLIDE 1 -->
+<div class="slide bg" id="s1">
+
+<!-- AWAN BANYAK -->
+<div class="cloud" style="top:10px; animation:cloudMove 30s linear infinite;"></div>
+<div class="cloud" style="top:60px; animation:cloudMove 40s linear infinite;"></div>
+<div class="cloud" style="top:120px; animation:cloudMove 50s linear infinite;"></div>
+<div class="cloud" style="top:180px; animation:cloudMove 35s linear infinite;"></div>
+
+<div class="photo-row">
+  <div class="frame"><img src="foto1.jpeg"></div>
+  <div class="frame"><img src="foto2.jpeg"></div>
+  <div class="frame"><img src="foto3.jpeg"></div>
+</div>
+
+<div class="message">
+Message For My Cute My World My Beautiful Girl My Darling My Love My baby My honey My Rainbow My Sun My Night Moon My Favorite Person My Wifey My Sweet Girl My Perfect Girl My Home My Soul's Life My Good Girl My Universe MY EVERYTHING >V<❤️<br><br>
+MWEHEHEHEHEEEHEHE AKUU BIKINN INIHHH CUDAAAA DARIII TADIII CIANGG PASS AKUU NGILANGG, IHHHHH KAMUU TAUUU TIDAAAA SIHHH SUSAAAA KALIIII LHOOOO NYARII NYARIII REFERENSIINYAAA, TAPIHH DICINIHH AKUU CUMAA MAUU BUKTIINN KALAUU AKUU ITU SE SAYANGG ITUU SAMAA KAMUU DEDEKKK KECAYANGANN ABANGG YANGG CANTIKK MWAHHHHHHHHH MWAHHHHHHHHHHHH. BTW KAMUU TAUU KANN AKUU PASTIII TAMBAHINNN LAGUUU? ITUU BIARR KAMUUU TIDAAAAAAAAAAAAAA BOCENN :)  TERUSS NANTIHH DEDEKK BISAAA INTERACTT LOGOO LOGONYAA "AKU INGETIN AJA SIHH"
+</div>
+
+<button onclick="next(1)" class="btn">Next</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide bg hidden" id="s2">
+
+<div class="photobooth">
+  <div class="strip">
+    <img src="foto4.jpeg">
+    <img src="foto5.jpeg">
+    <img src="foto6.jpeg">
+    <img src="foto7.jpeg">
+    <p style="text-align:center;">SHE IS SO CUTEEEEEEEEEEE AKHHHHHHHHHHH >v<</p>
+  </div>
+</div>
+
+<div class="gift g1" onclick="go(3)">🎁</div>
+<div class="gift g2" onclick="go4()">🎁</div>
+
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide bg hidden" id="s3">
+
+<div class="center">
+  <div class="frame" style="width:60%;">
+    <img src="foto8.jpeg">
+  </div>
+
+  <h2>LOOKKK >V<</h2>
+
+  <div class="letter" onclick="go(5)">✉️</div>
+</div>
+
+<button onclick="back(3)" class="btn">Back</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide bg hidden" id="s4">
+<button onclick="go(2)" class="btn">Back</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide bg hidden" id="s5">
+
+<div class="letter-box">
+  <div class="letter-content">
+    just for my gf thasya okt❤️<br><br>
+    jadi disinii abangg cumaa mauu bilangg, dedekkk kalauu abangg adaa bikinn salahh kamuu bilangg ajaa yahhh sayangg, kalauu dedekk betmutt karnaa suatuu hall jugaa dedekk haruss kaciii tauu abangg yahhh cayanggg. Karnaa abangg jugaa tidaaaaaaaaaaa mungkinnn mauuu liattt dedekkk kecayangannn abangg yangg cantikkk inihhh celaluuu betmutt yahhh kannn, jadii yahhh dedekkk celaluuu ceritaa ajahhh ke abangg yahhh cayanggg. Ehhh iyahhh dedekkk cayanggg abangg mintaa maafff yahhh karnaa tadiii ciangg abangg cudaaaa bikinn salahhh camaa dedekkk, tapii gimanapunn jugaaa abangg teteppp cayanggggg bangetttttt camaaa dedekkk abangg yangg cantikkk inihhh, abangg teteppp cintaaaa bangetttt camaaa kamuuu cayanggg. Kamuu jangann pernaa mikirr abangg keselll samaa kamuu yahhh sayangg karnaa mauu dedekk kayakk gimanapunn ituu jugaa dedekk tetepp cwee kecayagann abangg yangg abanggg sayanggg dann abangg cintainn bangett. Maaff yahhh dedekkk cayanggg kalauu abanggg maciii sukaaa bikinn salahh camaa kamuuu cayanggg, tapiii yahhhh se kesell apapunn dedekk camaa kesalahann abangg, abangg cumaa mauu bilangg dedekk jangann pernaaa mikirrr buattt celecaiinn hubungann kitaa yahhh cayanggg, kitaaa pertahaninnn camoaiii kitaaa nikahhh oteiii cayanggg? i loveee youuuu so muchhhh dedekkkk kecayangannn abanggg yanggg cantikkk imutt maniss gemashh cutee manjahh baikk pinterr rajinnn mwahhhhhhhh mwahhhhhhhhh. Btw dedekkk kamuuu lagihhh nugass yahhh sayanggg, kamuuuu cemangattt yahhh cayangg nugasnyaaa. Kamuu jangann maksainn dirii kamuu yahhh cayangg, kalauu kamuu cudaaaa capeee nantihhh kamuu bobooo ajahhh yahhh cayanggg. DEDEKKK HUMMMMM ABANGGGG CAYANGGGGGG BANGETTTT CAMAAAA KAMUUU MWAHHHHHHHHHHHHHHHHHHHHHHHHH MWAHHHHHHHHHHHHHHHHHHHHHHHHHHH MWAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH >V<  </div>
+</div>
+
+<button onclick="back(5)" class="btn">Back</button>
+</div>
+
+<script>
+
+/* MUSIC */
+let songs=["music1.mp3","music3.mp3","music2.mp3"];
+let i=0;
+let player=document.getElementById("music");
+
+document.body.addEventListener("click",()=>{
+  play(i);
+},{once:true});
+
+function play(x){
+  player.src=songs[x];
+  player.play();
+  player.onended=()=>{
+    i=(i+1)%songs.length;
+    play(i);
+  }
+}
+
+/* NAV */
+function next(n){ change(n,n+1);}
+function back(n){ change(n,n-1);}
+function go(n){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.add('hidden'));
+  document.getElementById("s"+n).classList.remove("hidden");
+}
+function change(a,b){
+  document.getElementById("s"+a).classList.add("hidden");
+  document.getElementById("s"+b).classList.remove("hidden");
+}
+
+/* LOOP RAMAI */
+let loopText, loopLove, loopPhoto;
+
+function go4(){
+  go(4);
+
+  clearInterval(loopText);
+  clearInterval(loopLove);
+  clearInterval(loopPhoto);
+
+  loopText=setInterval(()=>{ spawnText(); },800);
+
+  setTimeout(()=>{
+    loopLove=setInterval(()=>{ spawnLove(); },600);
+  },2000);
+
+  setTimeout(()=>{
+    loopPhoto=setInterval(()=>{ spawnPhoto(); },900);
+  },4000);
+}
+
+function spawnText(){ createFall("I LOVE YOU ❤️"); }
+function spawnLove(){ createFall("❤️"); }
+
+function spawnPhoto(){
+  let imgs=["foto4.jpeg","foto5.jpeg","foto6.jpeg","foto7.jpeg"];
+  let img=document.createElement("img");
+  img.src=imgs[Math.floor(Math.random()*imgs.length)];
+  img.className="fall";
+  img.style.left=Math.random()*90+"vw";
+  img.style.width=(40+Math.random()*40)+"px";
+  s4.appendChild(img);
+}
+
+function createFall(text){
+  let el=document.createElement("div");
+  el.innerText=text;
+  el.className="fall";
+  el.style.left=Math.random()*90+"vw";
+  el.style.fontSize=(18+Math.random()*25)+"px";
+  s4.appendChild(el);
+}
+
+</script>
+
+</body>
+</html>
